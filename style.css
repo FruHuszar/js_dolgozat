@@ -1,3 +1,59 @@
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+:root {
+  --szin-hatter: #dfe5eb;
+  --szin-betu: #202224;
+  --szin-kesz: green;
+  --szin-raer: blue;
+  --szin-surgos: red;
+  --radius: 10px;
+  --active: aliceblue;
+}
+
+body {
+  background-color: var(--szin-hatter);
+  color: var(--szin-betu);
+  display: flex;
+  justify-content: center;
+  padding: 30px;
+}
+
+main {
+  background-color: color-mix(
+    in srgb,
+    var(--szin-hatter),
+    var(--szin-betu) 10%
+  );
+  border: 1px solid var(--szin-betu);
+  border-radius: var(--radius);
+  padding: 10px;
+}
+
+button {
+  color: var(--active);
+  background-color: var(--szin-betu);
+  border: none;
+  border-radius: var(--radius);
+  padding: 6px 8px;
+}
+
+button:hover {
+  background-color: var(--active);
+  color: var(--szin-betu);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.Kész {
+  color: var(--szin-kesz);
+}
+
+.Ráér {
+  color: var(--szin-raer);
+}
+
+.Sürgős {
+  color: var(--szin-surgos);
 }
