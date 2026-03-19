@@ -1,8 +1,7 @@
 function megjelenitEgy(adat = { feladat, hatarido, kesz }, ulElem, maiDatum) {
-  console.log(maiDatum);
   let jelzes = "";
   if (adat.kesz) {
-    jelzes = "∟";
+    jelzes = "∟"; //pipa helyett
   } else {
     jelzes = "!";
   }
@@ -25,36 +24,38 @@ export function megjelenit(TEENDOK, ulElem, maiDatum) {
   }
 }
 
-export function esemenykezelok(TEENDOK, ulElem) {
+export function esemenykezelok(TEENDOK, ulElem, maiDatum) {
   const KESZ = document.getElementById("kesz");
   const NINCSKESZ = document.getElementById("nincsKesz");
   const OSSZES = document.getElementById("osszes");
   KESZ.addEventListener("click", function () {
     const SZURT = TEENDOK.filter(function (a) {
-      return TEENDOK.kesz == true;
+      return a.kesz == true;
     });
     ulElem.innerHTML = "";
-    megjelenit(SZURT, ulElem);
+    megjelenit(SZURT, ulElem, maiDatum);
   });
   NINCSKESZ.addEventListener("click", function () {
     const SZURT = TEENDOK.filter(function (a) {
-      return TEENDOK.kesz == false;
+      return a.kesz == false;
     });
     ulElem.innerHTML = "";
-    megjelenit(SZURT, ulElem);
+    megjelenit(SZURT, ulElem, maiDatum);
   });
   OSSZES.addEventListener("click", function () {
     ulElem.innerHTML = "";
-    megjelenit(TEENDOK, ulElem);
+    megjelenit(TEENDOK, ulElem, maiDatum);
   });
 }
 
 export function prioritas(hatarido, kesz, maiDatum) {
   const DATUMHATARIDO = new Date(hatarido);
   const DATUMMAI = new Date(maiDatum);
-  let kulonbseg = (DATUMHATARIDO - DATUMMAI) / 1000 / 60 / 60 / 24; //miliszekund?
+  let kulonbseg = (DATUMHATARIDO - DATUMMAI) / 1000 / 60 / 60 / 24;
   if (kesz) {
     return "Kész";
+  } else if (kulonbseg < 0) {
+    return "Lejárt";
   } else if (kulonbseg <= 2) {
     return "Sürgős";
   } else if (kulonbseg <= 4) {

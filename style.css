@@ -3,13 +3,14 @@
 }
 
 :root {
-  --szin-hatter: #dfe5eb;
-  --szin-betu: #202224;
-  --szin-kesz: green;
-  --szin-raer: blue;
-  --szin-surgos: red;
+  --szin-hatter: #42493b;
+  --szin-betu: bisque;
+  --szin-kesz: #5ed55e;
+  --szin-raer: #9de3b8;
+  --szin-surgos: #d14221;
+  --szin-lejart: grey;
   --radius: 10px;
-  --active: aliceblue;
+  --active: #5c6553;
 }
 
 body {
@@ -18,17 +19,38 @@ body {
   display: flex;
   justify-content: center;
   padding: 30px;
+  font-family:
+    "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
+    Arial, sans-serif;
 }
 
 main {
-  background-color: color-mix(
-    in srgb,
-    var(--szin-hatter),
-    var(--szin-betu) 10%
-  );
+  background-color: color-mix(in srgb, var(--szin-hatter), var(--szin-raer) 2%);
   border: 1px solid var(--szin-betu);
   border-radius: var(--radius);
-  padding: 10px;
+  padding: 20px;
+  width: 40vw;
+}
+
+section {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+ul {
+  padding: 0;
+}
+
+li {
+  list-style-type: none;
+  border-bottom: 2px solid var(--active);
+  text-align: center;
+  padding: 2px;
+}
+
+li:last-child {
+  border-bottom: none;
 }
 
 button {
@@ -37,6 +59,7 @@ button {
   border: none;
   border-radius: var(--radius);
   padding: 6px 8px;
+  font-weight: bold;
 }
 
 button:hover {
@@ -50,10 +73,25 @@ button:hover {
   color: var(--szin-kesz);
 }
 
+.Lejárt {
+  color: var(--szin-lejart);
+}
+
 .Ráér {
   color: var(--szin-raer);
 }
 
 .Sürgős {
   color: var(--szin-surgos);
+  font-weight: bold;
+}
+
+footer p {
+  text-align: right;
+}
+
+@media (max-width: 480px) {
+  main {
+    width: 95vw;
+  }
 }
