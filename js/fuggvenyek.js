@@ -1,4 +1,5 @@
 function megjelenitEgy(adat = { feladat, hatarido, kesz }, ulElem, maiDatum) {
+  console.log(maiDatum);
   let jelzes = "";
   if (adat.kesz) {
     jelzes = "∟";
@@ -6,6 +7,7 @@ function megjelenitEgy(adat = { feladat, hatarido, kesz }, ulElem, maiDatum) {
     jelzes = "!";
   }
   let fontos = prioritas(adat.hatarido, adat.kesz, maiDatum);
+
   let kod = `
     <li class="${fontos}">
         <span>${adat.feladat}</span>
@@ -17,9 +19,9 @@ function megjelenitEgy(adat = { feladat, hatarido, kesz }, ulElem, maiDatum) {
   ulElem.innerHTML += kod;
 }
 
-export function megjelenit(TEENDOK, ulElem) {
+export function megjelenit(TEENDOK, ulElem, maiDatum) {
   for (let index = 0; index < TEENDOK.length; index++) {
-    megjelenitEgy(TEENDOK[index], ulElem);
+    megjelenitEgy(TEENDOK[index], ulElem, maiDatum);
   }
 }
 
@@ -50,9 +52,7 @@ export function esemenykezelok(TEENDOK, ulElem) {
 export function prioritas(hatarido, kesz, maiDatum) {
   const DATUMHATARIDO = new Date(hatarido);
   const DATUMMAI = new Date(maiDatum);
-  console.log(DATUMHATARIDO, DATUMMAI);
   let kulonbseg = (DATUMHATARIDO - DATUMMAI) / 1000 / 60 / 60 / 24; //miliszekund?
-  console.log(kulonbseg);
   if (kesz) {
     return "Kész";
   } else if (kulonbseg <= 2) {
